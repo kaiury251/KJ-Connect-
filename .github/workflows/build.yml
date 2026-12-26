@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descompactar
-        run: unzip -q -o ControleTV.zip -d proj
+        run: unzip -q -o BluetoothTrackpad.zip -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,12 +22,13 @@ jobs:
       - name: Compilar
         run: |
           DIR=$(dirname "$(find proj -name 'settings.gradle*' | head -1)")
+          echo "Projeto em: $DIR"
           cd "$DIR"
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/controle-tv.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/bluetooth-trackpad.apk"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Controle TV ${{ github.run_number }}
-          files: controle-tv.apk
+          name: BT Trackpad ${{ github.run_number }}
+          files: bluetooth-trackpad.apk
           make_latest: true
